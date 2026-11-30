@@ -619,7 +619,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 45 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 46 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1104,6 +1104,8 @@ $('dlg').addEventListener('click', e => {
 
 // ---------- in diretta: webcam e dati Riserva Bianca ----------
 const CAMS = [
+  {id:'niculin',                    n:'Pancani · Capanna Niculin'},
+  {id:'cabanaira',                  n:'Cabanaira'},
   {id:'cabinovia-monte-vs-alpetta', n:'Cabinovia Monte → Alpetta'},
   {id:'monte-tenda',                n:'Monte Tenda'},
   {id:'maneggio',                   n:'Maneggio'}
