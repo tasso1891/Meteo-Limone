@@ -601,7 +601,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 43 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 44 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1169,6 +1169,8 @@ const ARPA = [
   {code:'S2898', n:"Rocca dell'Abisso",  q:2740, id:'004084902'}
 ];
 async function getJson(u){
+  // anti-cache sulle misure Arpa in tempo reale: forzo il dato appena pubblicato (bucket da 5 min)
+  if (u.indexOf('arpa.piemonte.it') >= 0) u += (u.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Math.floor(Date.now()/3e5);
   try{ const r = await fetchT(u, 8000); if (r.ok) return await r.json(); }catch(e){}
   const t = await viaProxies(u, 2);
   try{ return t ? JSON.parse(t) : null; }catch(e){ return null; }
