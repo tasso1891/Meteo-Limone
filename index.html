@@ -240,6 +240,24 @@ function nearIdx(lat, lon){ let bi = -1, bd = 9; locs.forEach((l,i) => { const d
 // "ora di orologio" italiana di un istante -> "2026-11-16T07" (indipendente dal fuso del telefono)
 function oraRoma(ms){ try{ return new Date(ms).toLocaleString('sv-SE', {timeZone:'Europe/Rome'}).slice(0,13).replace(' ','T'); }catch(e){ return null; } }
 async function obsArpa(code){   // ritorna la serie oraria (per la taratura) e l'ultima lettura (per l'ancoraggio)
+  // 1) Meteo 3R: serie ogni 30 min e ultima lettura fresca (ancoraggio migliore)
+  try{
+    const j = await m3rRaw(code);
+    if (j){
+      const D = j.DATI || {}, T = D.T, TM = D.DATA_ORA, S = j.DATI_STAT || {};
+      if (Array.isArray(T) && Array.isArray(TM)){
+        const rows = [];
+        for (let i = 0; i < T.length; i++){ if (T[i] == null) continue; const t = m3rT(TM[i]); if (isFinite(t)) rows.push({t, temp: +T[i]}); }
+        if (rows.length){
+          const series = rows.map(r => ({k: oraRoma(r.t), temp: r.temp}));
+          const lt = m3rT(S.T_LAST_DATA), ltemp = m3rNum(S.T_LAST);
+          const last = (isFinite(lt) && ltemp != null) ? {temp: ltemp, ts: lt} : {temp: rows[rows.length-1].temp, ts: rows[rows.length-1].t};
+          return {series, last};
+        }
+      }
+    }
+  }catch(e){}
+  // 2) riserva: api_realtime
   const j = await getJson('https://utility.arpa.piemonte.it/api_realtime/data_pie?station_code=' + code + '&page_size=500');
   if (!j || !Array.isArray(j.data)) return {series: [], last: null};
   const rows = j.data.filter(r => r.air_temperature != null).map(r => ({t: Date.parse(r.date), temp: +r.air_temperature})).filter(o => isFinite(o.t) && isFinite(o.temp));
@@ -601,7 +619,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 44 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 45 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1175,8 +1193,41 @@ async function getJson(u){
   const t = await viaProxies(u, 2);
   try{ return t ? JSON.parse(t) : null; }catch(e){ return null; }
 }
+// ---- Meteo 3R: feed che usa l'app ufficiale di Arpa, aggiornato ogni 30 min (molto più fresco di api_realtime, ~3-4 h di ritardo) ----
+const M3R_BASE = 'https://staticm3r.arpa.piemonte.it/meteo3r_production/misure/';
+const m3rCache = {};
+function m3rNum(v){ return (typeof v === 'number' && isFinite(v)) ? v : null; }
+function m3rT(s){ return (typeof s === 'string' && s) ? Date.parse(s.replace(' ', 'T')) : NaN; }   // ora italiana "2026-11-30 19:30"
+async function m3rRaw(code){   // scarica e tiene in cache il file stazione Meteo3R (rete PIE)
+  const c = m3rCache[code];
+  if (c && Date.now() - c.ts < 5*60e3) return c.data;
+  const j = await getJson(M3R_BASE + 'misure_PIE_' + code + '.json');
+  const ok = j && j.DATI_STAT ? j : null;
+  if (ok) m3rCache[code] = {ts: Date.now(), data: ok};
+  return ok;
+}
+function m3rEntry(code, j){   // trasforma il file Meteo3R nello stesso formato di loadArpa
+  const S = j.DATI_STAT || {}, D = j.DATI || {};
+  let snow = m3rNum(S.HS_LAST), snowD = null;
+  const hs = D.HS, tm = D.DATA_ORA;
+  if (snow != null && Array.isArray(hs) && Array.isArray(tm) && S.HS_LAST_DATA){
+    const tLast = m3rT(S.HS_LAST_DATA); let best = null, bd = Infinity;
+    for (let i = 0; i < hs.length; i++){ if (hs[i] == null) continue; const t = m3rT(tm[i]); const d = Math.abs((tLast - 24*3600e3) - t); if (d < bd){ bd = d; best = hs[i]; } }
+    if (best != null && bd <= 2*3600e3) snowD = Math.max(0, snow) - Math.max(0, best);
+  }
+  const when = (typeof S.T_LAST_DATA === 'string') ? S.T_LAST_DATA.replace(' ', 'T') : null;
+  return {code, when,
+    temp: m3rNum(S.T_LAST), tmin: m3rNum(S.T_MIN), tmax: m3rNum(S.T_MAX),
+    hum: m3rNum(S.RH_LAST),
+    wind: m3rNum(S.VV_LAST), wdir: m3rNum(S.DD_LAST), gust: m3rNum(S.VVR_LAST),
+    r1: m3rNum(S.P_1H_LAST), r24: m3rNum(S.P_24H_LAST),
+    snow: snow != null ? Math.max(0, snow) : null, snowD};
+}
 async function loadArpa(){
   const out = await Promise.all(ARPA.map(async s => {
+    // 1) Meteo 3R (fresco, ogni 30 min)
+    try{ const j = await m3rRaw(s.code); if (j) return m3rEntry(s.code, j); }catch(e){}
+    // 2) riserva: api_realtime (stesso dato ma con qualche ora di ritardo)
     const j = await getJson('https://utility.arpa.piemonte.it/api_realtime/data_pie?station_code=' + s.code + '&page_size=500');
     if (!j || !Array.isArray(j.data) || !j.data.length) return null;
     const rows = j.data.slice().sort((a,b) => new Date(a.date) - new Date(b.date));
