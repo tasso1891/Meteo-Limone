@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1e33">
+<meta name="theme-color" content="#0a1826">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,36 +13,38 @@
 <link rel="icon" href="icon-192.png">
 <title>Meteo Limone</title>
 <style>
-:root{--bg:#0b1e33;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--txt:#eef4fb;--mut:#9fb3c8;--acc:#7cc4ff;--snow:#e6f3ff;--rain:#5aa9ff;--warn:#ffc857;--bad:#ff7a7a;--ok:#6ee7a8}
+:root{--bg:#0a1826;--bg2:#143a5c;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.035);--line:rgba(255,255,255,.10);--txt:#eaf3fc;--mut:#93aabf;--acc:#74c9ff;--acc2:#a9e2ff;--snow:#e9f4ff;--rain:#5aa9ff;--warn:#ffcf6b;--bad:#ff8080;--ok:#67e0a0;--radius:20px;--sh:0 12px 30px -20px rgba(0,0,0,.8)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-body{background:linear-gradient(180deg,#14375a 0,#0b1e33 360px) no-repeat,var(--bg);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 20px)}
-header{display:flex;align-items:center;gap:8px;padding:12px 16px 6px}
-header h1{font-size:21px;margin:0;flex:1}
+body{background:radial-gradient(120% 60% at 50% -8%,rgba(116,201,255,.20),transparent 58%),linear-gradient(180deg,var(--bg2) 0,var(--bg) 400px) no-repeat,var(--bg);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
+header{display:flex;align-items:center;gap:8px;padding:14px 16px 6px}
+header h1{font-size:22px;margin:0;flex:1;font-weight:800;letter-spacing:-.3px}
 header small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}
 .ib{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;width:42px;height:42px;font-size:19px}
 .ib.spin{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .locs{display:flex;gap:8px;padding:8px 16px}
-.locs button{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:8px 4px;font-size:14px;font-weight:600}
+.locs button{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:15px;padding:9px 4px;font-size:14px;font-weight:600;transition:background .15s}
 .locs button span{display:block;font-size:11px;color:var(--mut);font-weight:400}
-.locs button.on{background:var(--acc);color:#06213a;border-color:var(--acc)}
+.locs button.on{background:linear-gradient(180deg,var(--acc2),var(--acc));color:#06213a;border-color:var(--acc);box-shadow:0 6px 16px -10px var(--acc)}
 .locs button.on span{color:#0b3a5e}
 .msg{margin:8px 16px;padding:10px 12px;border-radius:12px;background:rgba(255,200,87,.12);border:1px solid rgba(255,200,87,.35);font-size:13px}
-.card{margin:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.card{margin:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--sh)}
+.card:has(.now){background:linear-gradient(140deg,rgba(116,201,255,.17),rgba(116,201,255,.03));border-color:rgba(116,201,255,.22)}
 .now{display:flex;gap:14px;align-items:center}
-.now .ico{font-size:56px;line-height:1}
-.now .t{font-size:46px;font-weight:700;line-height:1}
-.now .sub{color:var(--mut);font-size:13px;margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stat{background:rgba(0,0,0,.2);border-radius:12px;padding:8px 4px;text-align:center}
-.stat b{display:block;font-size:17px}
+.now .ico{font-size:60px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+.now .t{font-size:52px;font-weight:800;line-height:1;letter-spacing:-1.5px}
+.now .sub{color:var(--mut);font-size:13px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center}
+.stat b{display:block;font-size:18px;font-weight:700}
 .stat i{font-style:normal;font-size:11px;color:var(--mut)}
 .rel{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut)}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .dot.alta{background:var(--ok)}.dot.media{background:var(--warn)}.dot.bassa{background:var(--bad)}
-h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);margin:18px 18px 4px;font-weight:600}
-.day{margin:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);margin:22px 18px 6px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),transparent);display:inline-block}
+.day{margin:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
 .dh{display:grid;grid-template-columns:70px 40px 1fr auto;align-items:center;gap:8px;padding:11px 12px;cursor:pointer}
 .dn b{display:block;font-size:15px}.dn span{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:4px}
 .di{font-size:26px;text-align:center}
@@ -80,13 +82,13 @@ input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);color:v
 .btn.sm{padding:6px 10px;font-size:12px;margin-top:6px}
 .acts{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
 .empty{text-align:center;color:var(--mut);padding:40px 16px}
-.tabs{display:flex;margin:4px 16px 2px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:3px}
-.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:8px 4px;border-radius:10px;font-weight:600;font-size:13px;white-space:nowrap}
-.tabs button.on{background:rgba(255,255,255,.15);color:var(--txt)}
+.tabs{display:flex;margin:6px 16px 2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px}
+.tabs button{flex:1 1 0;min-width:0;border:0;background:none;color:var(--mut);padding:9px 2px;border-radius:11px;font-weight:600;font-size:12px;white-space:nowrap;letter-spacing:-.2px;transition:background .15s,color .15s}
+.tabs button.on{background:linear-gradient(180deg,rgba(116,201,255,.24),rgba(116,201,255,.10));color:var(--txt);box-shadow:0 1px 0 rgba(255,255,255,.07) inset}
 .cam{margin:10px 16px}
-.cam b{display:flex;justify-content:space-between;font-size:14px;margin:0 2px 6px}
+.cam b{display:flex;justify-content:space-between;font-size:14px;margin:0 2px 7px;font-weight:600}
 .cam b span{font-weight:400;color:var(--mut);font-size:12px}
-.cam img{width:100%;display:block;border-radius:14px;aspect-ratio:16/9;object-fit:cover;background:rgba(0,0,0,.3)}
+.cam img{width:100%;display:block;border-radius:16px;aspect-ratio:16/9;object-fit:cover;background:rgba(0,0,0,.3);border:1px solid var(--line)}
 .yt{position:relative;padding-top:56.25%}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px}
 .links a{display:block;padding:11px 2px;color:var(--acc);border-bottom:1px solid var(--line);text-decoration:none;font-size:14px}
@@ -123,7 +125,7 @@ input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);color:v
 <div id="allerta"></div>
 <div id="valanghe"></div>
 <div id="incendi"></div>
-<nav class="tabs" id="tabs"><button data-v="prev" class="on">Previsioni</button><button data-v="live">In diretta</button><button data-v="search">Cerca</button><button data-v="staz">Stazioni</button></nav>
+<nav class="tabs" id="tabs"><button data-v="prev" class="on">Previsioni</button><button data-v="live">Diretta</button><button data-v="cams">Webcam</button><button data-v="staz">Stazioni</button><button data-v="search">Cerca</button></nav>
 <div id="vPrev">
 <nav class="locs" id="locs"></nav>
 <div id="msg"></div>
@@ -131,6 +133,7 @@ input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);color:v
 <footer id="foot"></footer>
 </div>
 <div id="vLive" hidden></div>
+<div id="vWebcam" hidden></div>
 <div id="vSearch" hidden></div>
 <div id="vStaz" hidden></div>
 <dialog id="dlg"></dialog>
@@ -1393,10 +1396,7 @@ function renderLive(loadingRB){
   if ($('liveRB')){
     $('liveRB').innerHTML = rbHtml; $('liveArpa').innerHTML = arpaCard(loadingRB); $('liveSimo').innerHTML = simoCard(loadingRB);
     if ($('liveSB')) $('liveSB').innerHTML = sbCard(loadingRB);
-    CAMS.forEach(c => { // appena arriva l'ora esatta degli scatti, aggiorno le webcam
-      const im = document.querySelector('img[data-id="' + c.id + '"]'), st = rb && rb.cams && rb.cams[c.id];
-      if (im && st && im.src.indexOf(st) < 0){ im.dataset.b = 0; im.src = camSrc(c.id); }
-    });
+    updateCams();
     return;
   }
   L.innerHTML =
@@ -1405,16 +1405,33 @@ function renderLive(loadingRB){
     '<h2>Centralina SimoMarco</h2><div id="liveSimo">' + simoCard(loadingRB) + '</div>' +
     '<h2>Termometro giardino</h2><div id="liveSB">' + sbCard(loadingRB) + '</div>' +
     radarHtml() +
-    '<h2>Diretta video</h2><div class="cam"><div class="yt"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCqz6HBb2cM5rPs7CBZH75vQ&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Diretta Limone Piemonte"></iframe></div></div>' +
-    '<h2>Webcam</h2>' + CAMS.map(c =>
-      '<div class="cam"><b>' + c.n + '<span></span></b><a href="https://riservabianca.it/info" target="_blank" rel="noopener"><img data-id="' + c.id + '" data-b="0" src="' + camSrc(c.id) + '" alt="' + c.n + '" onerror="camErr(this)" onload="camOk(this)"></a></div>').join('') +
     '<h2>Link utili</h2><div class="card links">' +
-      '<a href="https://www.snow-online.com/ski-resort/limone-piemonte/webcam/top-station-of-the-pancani-chair-lift.htm" target="_blank" rel="noopener">📷 Webcam arrivo Pancani (dal vivo) →</a>' +
-      '<a href="https://www.snow-online.com/webcams/ski-resort/limone-piemonte.html" target="_blank" rel="noopener">📷 Tutte le webcam di Limone →</a>' +
-      '<a href="https://riservabianca.it/info" target="_blank" rel="noopener">❄️ Bollettino neve e webcam – Riserva Bianca</a>' +
+      '<a href="https://riservabianca.it/info" target="_blank" rel="noopener">❄️ Bollettino neve – Riserva Bianca</a>' +
       '<a href="https://www.arpa.piemonte.it/rischi_naturali/boll/bollettino_meteotestuale.pdf" target="_blank" rel="noopener">📄 Bollettino meteo Arpa Piemonte</a>' +
       '<a href="https://bollettini.aineva.it/bulletin/latest?region=IT-21" target="_blank" rel="noopener">⚠️ Bollettino valanghe (AINEVA)</a>' +
       '<a href="https://www.tunneltenda.it/" target="_blank" rel="noopener">🚗 Tunnel del Tenda: orari</a></div>';
+}
+// ---------- scheda Webcam: video in diretta + webcam Riserva Bianca ----------
+function updateCams(){   // aggiorna le webcam con l'ultimo scatto quando arriva
+  CAMS.forEach(c => {
+    const im = document.querySelector('#vWebcam img[data-id="' + c.id + '"]'), st = rb && rb.cams && rb.cams[c.id];
+    if (im && st && im.src.indexOf(st) < 0){ im.dataset.b = 0; im.src = camSrc(c.id); }
+  });
+}
+function renderWebcam(){
+  const V = $('vWebcam');
+  V.innerHTML =
+    '<h2>Diretta video</h2><div class="cam"><div class="yt"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCqz6HBb2cM5rPs7CBZH75vQ&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Diretta Limone Piemonte"></iframe></div></div>' +
+    '<h2>Webcam Riserva Bianca</h2>' + CAMS.map(c =>
+      '<div class="cam"><b>' + c.n + '<span></span></b><a href="https://riservabianca.it/info" target="_blank" rel="noopener"><img data-id="' + c.id + '" data-b="0" src="' + camSrc(c.id) + '" alt="' + c.n + '" onerror="camErr(this)" onload="camOk(this)"></a></div>').join('') +
+    '<h2>Altre webcam</h2><div class="card links">' +
+      '<a href="https://www.snow-online.com/ski-resort/limone-piemonte/webcam/top-station-of-the-pancani-chair-lift.htm" target="_blank" rel="noopener">📷 Webcam arrivo Pancani (dal vivo) →</a>' +
+      '<a href="https://www.snow-online.com/webcams/ski-resort/limone-piemonte.html" target="_blank" rel="noopener">📷 Tutte le webcam di Limone →</a></div>';
+  updateCams();
+}
+async function showWebcam(){
+  renderWebcam();
+  if (!rb || Date.now() - rb.ts > 30*60*1000){ const r = await loadRB(); if (r){ rb = r; LS.set('ml.rb', rb); updateCams(); } }
 }
 async function showLive(){
   const first = !$('liveRB');
@@ -1430,9 +1447,11 @@ $('tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const v = b.dataset.v; liveOn = v === 'live';
   [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b));
-  $('vPrev').hidden = v !== 'prev'; $('vLive').hidden = v !== 'live'; $('vSearch').hidden = v !== 'search'; $('vStaz').hidden = v !== 'staz';
+  $('vPrev').hidden = v !== 'prev'; $('vLive').hidden = v !== 'live'; $('vWebcam').hidden = v !== 'cams'; $('vSearch').hidden = v !== 'search'; $('vStaz').hidden = v !== 'staz';
   if (v === 'live') showLive();
-  else { stopRadar(); if (rmap){ try{ rmap.remove(); }catch(e){} rmap = null; } $('vLive').innerHTML = ''; } // chiude video e radar quando esci da In diretta
+  else { stopRadar(); if (rmap){ try{ rmap.remove(); }catch(e){} rmap = null; } $('vLive').innerHTML = ''; } // chiude il radar quando esci da Diretta
+  if (v !== 'cams') $('vWebcam').innerHTML = '';   // ferma il video quando esci da Webcam
+  if (v === 'cams') showWebcam();
   if (v === 'search') showSearch();
   if (v === 'staz') showStazioni();
 });
