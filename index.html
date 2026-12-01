@@ -378,6 +378,31 @@ function wetBulb(T, rh){
   rh = Math.max(1, Math.min(100, rh));
   return T*Math.atan(0.151977*Math.sqrt(rh+8.313659)) + Math.atan(T+rh) - Math.atan(rh-1.676331) + 0.00391838*Math.pow(rh,1.5)*Math.atan(0.023101*rh) - 4.686035;
 }
+// stima resa di un cannone da neve Demaclenko in funzione del bulbo umido.
+// Soglia ~-2,5°C per iniziare; resa piena verso -9°C e oltre. I valori intermedi
+// sono una stima (il dosaggio reale lo gestisce il software della macchina); gli
+// estremi (soglia e massimo a freddo) sono solidi. Max per modello: dati Demaclenko.
+const CANNONI = [
+  {id:'lancia', n:'Lancia / giraffa',         max:18},
+  {id:'220',    n:'Demaclenko 220 (piccolo)', max:34.5},
+  {id:'ventus', n:'Demaclenko Ventus 4.0',    max:90},
+  {id:'titan',  n:'Demaclenko Titan 4.0',     max:120}
+];
+function cannoneSel(){ const id = LS.get('ml.cannone','220'); return CANNONI.find(x => x.id === id) || CANNONI[0]; }
+function resaCannone(tw){
+  if (tw == null) return null;
+  if (tw > -2.5) return {m3: 0, caldo: true};        // troppo caldo: non si fa neve
+  let frac = 0.26 + 0.123 * (-tw - 3);               // ~26% a -3°C, 100% a -9°C
+  frac = Math.max(0.12, Math.min(1, frac));
+  return {m3: Math.round(cannoneSel().max * frac), caldo: false};
+}
+function resaHtml(tw){
+  const r = resaCannone(tw);
+  if (r == null) return '';
+  // semaforo: 🟢 buona resa (bulbo ≤ -5°C) · 🟠 minima (-5…-2,5°C) · 🔴 non si fa neve (> -2,5°C)
+  const sem = tw > -2.5 ? '🔴' : tw > -5 ? '🟠' : '🟢';
+  return kv('Resa ' + cannoneSel().n.replace('Demaclenko ', ''), r.caldo ? '🔴 bulbo troppo alto' : sem + ' ~' + r.m3 + ' m³/h');
+}
 // riclassifica un'ora: dato pioggia (mm), bulbo umido e temperatura aria, torna cm di neve (0 se pioggia)
 function neveDaBulbo(pr, Tw, Tair){
   if (!(pr >= 0.05)) return 0;
@@ -622,7 +647,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 46 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 51 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1078,6 +1103,10 @@ function openSettings(){
       '<button class="btn sec sm" data-geo="' + i + '">📍 Usa la mia posizione</button></fieldset>').join('') +
     '<fieldset><legend>Dati in diretta</legend><label>Indirizzo del tuo inoltro Cloudflare (es. https://meteo-limone.tuonome.workers.dev)</label>' +
       '<input id="px" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://….workers.dev" value="' + esc(LS.get('ml.proxy','') || DEF_PROXY) + '"></fieldset>' +
+    '<fieldset><legend>Cannone da neve</legend><label>Modello Demaclenko per la stima della resa dal bulbo umido</label>' +
+      '<select id="cann" style="width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px 6px;font-size:15px">' +
+      CANNONI.map(c => '<option value="' + c.id + '"' + (c.id === LS.get('ml.cannone','220') ? ' selected' : '') + '>' + c.n + ' · max ' + c.max + ' m³/h</option>').join('') +
+      '</select></fieldset>' +
     '<div class="acts"><button class="btn sec" id="dDef">Ripristina</button><span><button class="btn sec" id="dNo">Annulla</button> <button class="btn" id="dOk">Salva</button></span></div>';
   d.showModal();
 }
@@ -1100,6 +1129,7 @@ $('dlg').addEventListener('click', e => {
     const nl = locs.map((l,i) => ({nome: $('n'+i).value.trim() || l.nome, lat: num($('la'+i).value), lon: num($('lo'+i).value), alt: num($('al'+i).value)}));
     if (nl.some(l => !Number.isFinite(l.lat) || !Number.isFinite(l.lon) || !Number.isFinite(l.alt) || Math.abs(l.lat) > 90 || Math.abs(l.lon) > 180)){ alert('Controlla i numeri: latitudine, longitudine e quota devono essere numeri validi.'); return; }
     LS.set('ml.proxy', $('px').value.trim());
+    if ($('cann')) LS.set('ml.cannone', $('cann').value);
     locs = nl; LS.set('ml.locs', locs); $('dlg').close();
     if (liveOn) showLive(); else load();
   }
@@ -1268,6 +1298,8 @@ function arpaCard(loading){
         kv('Pioggia ultime 24 ore', d.r24 != null ? nfmt(d.r24) + ' mm' : null) +
         kv('Neve al suolo', d.snow != null ? d.snow + ' cm' + (d.snowD ? '  (' + (d.snowD > 0 ? '+' : '') + d.snowD + ' in 24 h)' : '') : null) +
         kv('Umidità', d.hum != null ? d.hum + '%' : null) +
+        kv('Bulbo umido', (d.temp != null && d.hum != null) ? n1(wetBulb(d.temp, d.hum)) + '°' : null) +
+        ((d.temp != null && d.hum != null) ? resaHtml(wetBulb(d.temp, d.hum)) : '') +
         '<div class="note" style="padding:6px 0 0">Ultimo dato: ' + t.toLocaleDateString('it-IT',{day:'numeric',month:'short'}) + ' ore ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + (loading ? ' · aggiorno…' : '') + '</div>';
     } else body = '<div class="note" style="padding:0">' + (loading ? 'Leggo i dati Arpa…' : 'Dati Arpa non raggiungibili in questo momento.') + '</div>';
     return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">' + s.n + '<span style="color:var(--mut);font-weight:400">' + s.q + ' m</span></b>' + body +
@@ -1340,6 +1372,7 @@ function simoCard(loading){
     body = kv('Temperatura', d.temp != null ? n1(d.temp) + '°' + (d.tmin != null ? '  (min ' + n1(d.tmin) + '° / max ' + n1(d.tmax) + '°)' : '') : null) +
       kv('Umidità', d.hum != null ? d.hum + '%' : null) +
       kv('Temperatura bulbo umido', d.wet != null ? n1(d.wet) + '°' : null) +
+      resaHtml(d.wet) +
       kv('Punto di rugiada', d.dew != null ? n1(d.dew) + '°' : null) +
       kv('Temperatura IR (superficie)', d.ir != null ? n1(d.ir) + '°' : null) +
       kv('Altezza neve', d.snow != null ? n1(d.snow) + ' cm' + (d.snow24 ? '  (' + (d.snow24 > 0 ? '+' : '') + n1(d.snow24) + ' in 24 h)' : '') : null) +
@@ -1377,6 +1410,8 @@ function sbCard(loading){
   if (sb && sb.temp != null){
     const t = new Date(sb.when);
     body = kv('Temperatura', n1(sb.temp) + '°') + kv('Umidità', sb.hum != null ? sb.hum + '%' : null) +
+      kv('Bulbo umido', sb.hum != null ? n1(wetBulb(sb.temp, sb.hum)) + '°' : null) +
+      (sb.hum != null ? resaHtml(wetBulb(sb.temp, sb.hum)) : '') +
       '<div class="note" style="padding:6px 0 0">Letto alle ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + (loading ? ' · aggiorno…' : '') + '</div>';
   } else body = '<div class="note" style="padding:0">' + (loading ? 'Leggo il termometro…' : 'Termometro non configurato o non raggiungibile.') + '</div>';
   return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">Termometro giardino<span style="color:var(--mut);font-weight:400">SwitchBot</span></b>' + body + '</div>';
