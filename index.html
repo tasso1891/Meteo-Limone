@@ -399,9 +399,11 @@ function resaCannone(tw){
 function resaHtml(tw){
   const r = resaCannone(tw);
   if (r == null) return '';
+  const c = cannoneSel();
   // semaforo: 🟢 buona resa (bulbo ≤ -5°C) · 🟠 minima (-5…-2,5°C) · 🔴 non si fa neve (> -2,5°C)
   const sem = tw > -2.5 ? '🔴' : tw > -5 ? '🟠' : '🟢';
-  return kv('Resa ' + cannoneSel().n.replace('Demaclenko ', ''), r.caldo ? '🔴 bulbo troppo alto' : sem + ' ~' + r.m3 + ' m³/h');
+  const val = r.caldo ? '🔴 bulbo troppo alto' : sem + ' ~' + r.m3 + ' m³/h';
+  return kv('Resa ' + c.n.replace('Demaclenko ', ''), val + ' · max ' + c.max + ' m³/h');
 }
 // riclassifica un'ora: dato pioggia (mm), bulbo umido e temperatura aria, torna cm di neve (0 se pioggia)
 function neveDaBulbo(pr, Tw, Tair){
@@ -647,7 +649,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 51 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 53 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1416,6 +1418,18 @@ function sbCard(loading){
   } else body = '<div class="note" style="padding:0">' + (loading ? 'Leggo il termometro…' : 'Termometro non configurato o non raggiungibile.') + '</div>';
   return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">Termometro giardino<span style="color:var(--mut);font-weight:400">SwitchBot</span></b>' + body + '</div>';
 }
+function cannoniHtml(){   // riepilogo resa cannoni in cima alla Diretta, dal bulbo umido di Pancani
+  const d = arpa && arpa.st && arpa.st[0];   // Pancani (S4613), la quota sciabile
+  const c = cannoneSel();
+  if (!d || d.temp == null || d.hum == null)
+    return '<div class="now"><div class="ico">❄️</div><div><div class="sub">In attesa dei dati di Pancani…</div></div></div>';
+  const tw = wetBulb(d.temp, d.hum), r = resaCannone(tw);
+  const sem = tw > -2.5 ? '🔴' : tw > -5 ? '🟠' : '🟢';
+  return '<div class="now"><div class="ico">' + sem + '</div><div>' +
+    '<div class="t" style="font-size:34px">' + (r.caldo ? 'niente neve' : '~' + r.m3 + ' m³/h') + '</div>' +
+    '<div class="sub">' + c.n.replace('Demaclenko ', '') + ' · max ' + c.max + ' m³/h<br>bulbo umido ' + n1(tw) + '° a Pancani</div>' +
+    '</div></div>';
+}
 function renderLive(loadingRB){
   const L = $('vLive');
   let rbHtml;
@@ -1431,10 +1445,12 @@ function renderLive(loadingRB){
   if ($('liveRB')){
     $('liveRB').innerHTML = rbHtml; $('liveArpa').innerHTML = arpaCard(loadingRB); $('liveSimo').innerHTML = simoCard(loadingRB);
     if ($('liveSB')) $('liveSB').innerHTML = sbCard(loadingRB);
+    if ($('liveCann')) $('liveCann').innerHTML = cannoniHtml();
     updateCams();
     return;
   }
   L.innerHTML =
+    '<h2>Cannoni da neve</h2><div class="card" id="liveCann">' + cannoniHtml() + '</div>' +
     '<h2>Riserva Bianca</h2><div class="card" id="liveRB">' + rbHtml + '</div>' +
     '<h2>Stazioni Arpa Piemonte</h2><div id="liveArpa">' + arpaCard(loadingRB) + '</div>' +
     '<h2>Centralina SimoMarco</h2><div id="liveSimo">' + simoCard(loadingRB) + '</div>' +
