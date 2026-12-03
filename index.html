@@ -1424,6 +1424,15 @@ function sbCard(loading){
   } else body = '<div class="note" style="padding:0">' + (loading ? 'Leggo il termometro…' : 'Termometro non configurato o non raggiungibile.') + '</div>';
   return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">Termometro giardino<span style="color:var(--mut);font-weight:400">SwitchBot</span></b>' + body + '</div>';
 }
+function cannoniVisibili(){
+  // mostro i cannoni solo quando c'è poca neve al suolo (<60 cm) alla quota sciabile: se nevica abbastanza non servono.
+  const vals = [];
+  const p = arpa && arpa.st && arpa.st[0];                 // Pancani (Arpa) · quota sciabile
+  if (p && p.snow != null) vals.push(p.snow);
+  if (simo && simo.snow != null) vals.push(simo.snow);     // centralina SimoMarco
+  if (!vals.length) return true;                           // nessun dato neve: mostro comunque
+  return Math.max(...vals) < 60;
+}
 function cannoniHtml(){   // riepilogo resa cannoni in cima alla Diretta, dal bulbo umido di Pancani
   try{
     const d = arpa && arpa.st && arpa.st[0];   // Pancani (S4613), la quota sciabile
@@ -1456,11 +1465,12 @@ function renderLive(loadingRB){
     $('liveRB').innerHTML = rbHtml; $('liveArpa').innerHTML = arpaCard(loadingRB); $('liveSimo').innerHTML = simoCard(loadingRB);
     if ($('liveSB')) $('liveSB').innerHTML = sbCard(loadingRB);
     if ($('liveCann')) $('liveCann').innerHTML = cannoniHtml();
+    if ($('cannSec')) $('cannSec').hidden = !cannoniVisibili();
     updateCams();
     return;
   }
   L.innerHTML =
-    '<h2>Cannoni da neve</h2><div class="card" id="liveCann">' + cannoniHtml() + '</div>' +
+    '<div id="cannSec"' + (cannoniVisibili() ? '' : ' hidden') + '><h2>Cannoni da neve</h2><div class="card" id="liveCann">' + cannoniHtml() + '</div></div>' +
     '<h2>Riserva Bianca</h2><div class="card" id="liveRB">' + rbHtml + '</div>' +
     '<h2>Stazioni Arpa Piemonte</h2><div id="liveArpa">' + arpaCard(loadingRB) + '</div>' +
     '<h2>Centralina SimoMarco</h2><div id="liveSimo">' + simoCard(loadingRB) + '</div>' +
