@@ -649,7 +649,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 52 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 53 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1145,6 +1145,11 @@ const CAMS = [
   {id:'monte-tenda',                n:'Monte Tenda'},
   {id:'maneggio',                   n:'Maneggio'}
 ];
+// webcam a indirizzo fisso (l'immagine si aggiorna da sola, senza l'ora nel nome)
+const CAMS_DIRETTE = [
+  {id:'chaletlemarmotte', n:'Chalet Le Marmotte (Colle di Tenda)', url:'https://cdn.riservabianca.it/webcams/chaletlemarmotte_0.jpg'}
+];
+function camDirettaSrc(url){ return url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Math.floor(Date.now()/3e5); }
 const pad = x => String(x).padStart(2,'0');
 function camUrl(id, back){ // le immagini hanno l'ora nel nome: provo l'ora attuale e poi quelle prima
   const d = new Date(Date.now() - back*3600e3);
@@ -1418,6 +1423,18 @@ function sbCard(loading){
   } else body = '<div class="note" style="padding:0">' + (loading ? 'Leggo il termometro…' : 'Termometro non configurato o non raggiungibile.') + '</div>';
   return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">Termometro giardino<span style="color:var(--mut);font-weight:400">SwitchBot</span></b>' + body + '</div>';
 }
+function cannoniHtml(){   // riepilogo resa cannoni in cima alla Diretta, dal bulbo umido di Pancani
+  const d = arpa && arpa.st && arpa.st[0];   // Pancani (S4613), la quota sciabile
+  const c = cannoneSel();
+  if (!d || d.temp == null || d.hum == null)
+    return '<div class="now"><div class="ico">❄️</div><div><div class="sub">In attesa dei dati di Pancani…</div></div></div>';
+  const tw = wetBulb(d.temp, d.hum), r = resaCannone(tw);
+  const sem = tw > -2.5 ? '🔴' : tw > -5 ? '🟠' : '🟢';
+  return '<div class="now"><div class="ico">' + sem + '</div><div>' +
+    '<div class="t" style="font-size:34px">' + (r.caldo ? 'niente neve' : '~' + r.m3 + ' m³/h') + '</div>' +
+    '<div class="sub">' + c.n.replace('Demaclenko ', '') + ' · max ' + c.max + ' m³/h<br>bulbo umido ' + n1(tw) + '° a Pancani</div>' +
+    '</div></div>';
+}
 function renderLive(loadingRB){
   const L = $('vLive');
   let rbHtml;
@@ -1433,10 +1450,12 @@ function renderLive(loadingRB){
   if ($('liveRB')){
     $('liveRB').innerHTML = rbHtml; $('liveArpa').innerHTML = arpaCard(loadingRB); $('liveSimo').innerHTML = simoCard(loadingRB);
     if ($('liveSB')) $('liveSB').innerHTML = sbCard(loadingRB);
+    if ($('liveCann')) $('liveCann').innerHTML = cannoniHtml();
     updateCams();
     return;
   }
   L.innerHTML =
+    '<h2>Cannoni da neve</h2><div class="card" id="liveCann">' + cannoniHtml() + '</div>' +
     '<h2>Riserva Bianca</h2><div class="card" id="liveRB">' + rbHtml + '</div>' +
     '<h2>Stazioni Arpa Piemonte</h2><div id="liveArpa">' + arpaCard(loadingRB) + '</div>' +
     '<h2>Centralina SimoMarco</h2><div id="liveSimo">' + simoCard(loadingRB) + '</div>' +
@@ -1459,6 +1478,8 @@ function renderWebcam(){
   const V = $('vWebcam');
   V.innerHTML =
     '<h2>Diretta video</h2><div class="cam"><div class="yt"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCqz6HBb2cM5rPs7CBZH75vQ&mute=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Diretta Limone Piemonte"></iframe></div></div>' +
+    '<h2>Webcam</h2>' + CAMS_DIRETTE.map(c =>
+      '<div class="cam"><b>' + c.n + '<span></span></b><img data-id="' + c.id + '" src="' + camDirettaSrc(c.url) + '" alt="' + c.n + '" loading="lazy"></div>').join('') +
     '<h2>Webcam Riserva Bianca</h2>' + CAMS.map(c =>
       '<div class="cam"><b>' + c.n + '<span></span></b><a href="https://riservabianca.it/info" target="_blank" rel="noopener"><img data-id="' + c.id + '" data-b="0" src="' + camSrc(c.id) + '" alt="' + c.n + '" onerror="camErr(this)" onload="camOk(this)"></a></div>').join('') +
     '<h2>Altre webcam</h2><div class="card links">' +
