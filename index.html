@@ -516,6 +516,7 @@ function ico(pr, sn, cc, night, lo, hi){
   return night ? '🌙' : '☀️';
 }
 const nfmt = v => v == null ? '–' : v < 0.05 ? '0' : v < 10 ? (Math.round(v*10)/10).toString().replace('.', ',') : Math.round(v).toString();
+const n1 = x => x == null ? null : (Math.round(x*10)/10).toString().replace('.', ',');  // un decimale con la virgola (globale: lo usa anche cannoniHtml)
 const r0 = v => v == null ? '–' : Math.round(v);
 const card = d => ['N','NE','E','SE','S','SO','O','NO'][Math.round(d/45) % 8];
 const arrow = d => d == null ? '' : '<span class="arr" style="transform:rotate(' + Math.round((d+180)%360) + 'deg)">↑</span>';
@@ -649,7 +650,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 53 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 55 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1424,16 +1425,20 @@ function sbCard(loading){
   return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">Termometro giardino<span style="color:var(--mut);font-weight:400">SwitchBot</span></b>' + body + '</div>';
 }
 function cannoniHtml(){   // riepilogo resa cannoni in cima alla Diretta, dal bulbo umido di Pancani
-  const d = arpa && arpa.st && arpa.st[0];   // Pancani (S4613), la quota sciabile
-  const c = cannoneSel();
-  if (!d || d.temp == null || d.hum == null)
+  try{
+    const d = arpa && arpa.st && arpa.st[0];   // Pancani (S4613), la quota sciabile
+    const c = cannoneSel();
+    if (!d || d.temp == null || d.hum == null)
+      return '<div class="now"><div class="ico">❄️</div><div><div class="sub">In attesa dei dati di Pancani…</div></div></div>';
+    const tw = wetBulb(d.temp, d.hum), r = resaCannone(tw);
+    const sem = tw > -2.5 ? '🔴' : tw > -5 ? '🟠' : '🟢';
+    return '<div class="now"><div class="ico">' + sem + '</div><div>' +
+      '<div class="t" style="font-size:34px">' + (r.caldo ? 'niente neve' : '~' + r.m3 + ' m³/h') + '</div>' +
+      '<div class="sub">' + c.n.replace('Demaclenko ', '') + ' · max ' + c.max + ' m³/h<br>bulbo umido ' + n1(tw) + '° a Pancani</div>' +
+      '</div></div>';
+  }catch(e){
     return '<div class="now"><div class="ico">❄️</div><div><div class="sub">In attesa dei dati di Pancani…</div></div></div>';
-  const tw = wetBulb(d.temp, d.hum), r = resaCannone(tw);
-  const sem = tw > -2.5 ? '🔴' : tw > -5 ? '🟠' : '🟢';
-  return '<div class="now"><div class="ico">' + sem + '</div><div>' +
-    '<div class="t" style="font-size:34px">' + (r.caldo ? 'niente neve' : '~' + r.m3 + ' m³/h') + '</div>' +
-    '<div class="sub">' + c.n.replace('Demaclenko ', '') + ' · max ' + c.max + ' m³/h<br>bulbo umido ' + n1(tw) + '° a Pancani</div>' +
-    '</div></div>';
+  }
 }
 function renderLive(loadingRB){
   const L = $('vLive');
