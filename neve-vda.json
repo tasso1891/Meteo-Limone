@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-05T15:31:32Z",
+ "aggiornato": "2026-12-05T21:52:44Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -7,7 +7,7 @@
    "quota": 2080,
    "lat": 45.874,
    "lon": 7.71923,
-   "neve": 20.0
+   "neve": 21.0
   },
   {
    "nome": "Bionaz - Place Moulin",
@@ -21,63 +21,63 @@
    "quota": 2020,
    "lat": 45.8446,
    "lon": 7.62275,
-   "neve": 19.0
+   "neve": 20.0
   },
   {
    "nome": "Champorcher - Rifugio Dondena",
    "quota": 2181,
    "lat": 45.6123,
    "lon": 7.55184,
-   "neve": 8.0
+   "neve": 9.0
   },
   {
    "nome": "Cogne - Lillaz",
    "quota": 1613,
    "lat": 45.5951,
    "lon": 7.39184,
-   "neve": 36.0
+   "neve": 35.0
   },
   {
    "nome": "Courmayeur - Dolonne",
    "quota": 1200,
    "lat": 45.7945,
    "lon": 6.96642,
-   "neve": 11.0
+   "neve": 6.0
   },
   {
    "nome": "Courmayeur - Ferrachet",
    "quota": 2290,
    "lat": 45.8668,
    "lon": 7.02754,
-   "neve": 89.0
+   "neve": 88.0
   },
   {
    "nome": "Courmayeur - Mont de la Saxe",
    "quota": 2076,
    "lat": 45.817,
    "lon": 6.98204,
-   "neve": 46.0
+   "neve": 47.0
   },
   {
    "nome": "Fénis - Lavodilec",
    "quota": 2250,
    "lat": 45.6448,
    "lon": 7.48514,
-   "neve": 32.0
+   "neve": 31.0
   },
   {
    "nome": "La Thuile - La Grande Tête",
    "quota": 2430,
    "lat": 45.6837,
    "lon": 6.91591,
-   "neve": 65.0
+   "neve": 66.0
   },
   {
    "nome": "La Thuile - Villaret",
    "quota": 1488,
    "lat": 45.7095,
    "lon": 6.95609,
-   "neve": 21.0
+   "neve": 22.0
   },
   {
    "nome": "Morgex - Lavancher",
@@ -112,14 +112,14 @@
    "quota": 1951,
    "lat": 45.5268,
    "lon": 7.20093,
-   "neve": 37.0
+   "neve": 35.0
   },
   {
    "nome": "Valtournenche - Breuil Cervinia",
    "quota": 1998,
    "lat": 45.9314,
    "lon": 7.62623,
-   "neve": 38.0
+   "neve": 39.0
   },
   {
    "nome": "Valtournenche - Grandes Murailles",
@@ -133,14 +133,14 @@
    "quota": 2541,
    "lat": 45.9313,
    "lon": 7.66271,
-   "neve": 53.0
+   "neve": 55.0
   },
   {
    "nome": "Valtournenche - Maen",
    "quota": 1310,
    "lat": 45.8626,
    "lon": 7.61112,
-   "neve": 7.0
+   "neve": 4.0
   }
  ]
 }
