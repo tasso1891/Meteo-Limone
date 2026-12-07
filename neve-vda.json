@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-06T21:50:39Z",
+ "aggiornato": "2026-12-07T19:06:12Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -7,7 +7,7 @@
    "quota": 2080,
    "lat": 45.874,
    "lon": 7.71923,
-   "neve": 19.0
+   "neve": 21.0
   },
   {
    "nome": "Bionaz - Place Moulin",
@@ -28,7 +28,7 @@
    "quota": 2181,
    "lat": 45.6123,
    "lon": 7.55184,
-   "neve": 9.0
+   "neve": 8.0
   },
   {
    "nome": "Cogne - Lillaz",
@@ -42,14 +42,14 @@
    "quota": 1200,
    "lat": 45.7945,
    "lon": 6.96642,
-   "neve": 10.0
+   "neve": 9.0
   },
   {
    "nome": "Courmayeur - Ferrachet",
    "quota": 2290,
    "lat": 45.8668,
    "lon": 7.02754,
-   "neve": 88.0
+   "neve": 86.0
   },
   {
    "nome": "Courmayeur - Mont de la Saxe",
@@ -63,70 +63,70 @@
    "quota": 2250,
    "lat": 45.6448,
    "lon": 7.48514,
-   "neve": 32.0
+   "neve": 31.0
   },
   {
    "nome": "La Thuile - La Grande Tête",
    "quota": 2430,
    "lat": 45.6837,
    "lon": 6.91591,
-   "neve": 66.0
+   "neve": 67.0
   },
   {
    "nome": "La Thuile - Villaret",
    "quota": 1488,
    "lat": 45.7095,
    "lon": 6.95609,
-   "neve": 21.0
+   "neve": 17.0
   },
   {
    "nome": "Morgex - Lavancher",
    "quota": 2842,
    "lat": 45.7952,
    "lon": 7.02014,
-   "neve": 140.0
+   "neve": 138.0
   },
   {
    "nome": "Ollomont - By",
    "quota": 2017,
    "lat": 45.8814,
    "lon": 7.30066,
-   "neve": 94.0
+   "neve": 93.0
   },
   {
    "nome": "Valgrisenche - Menthieu",
    "quota": 1859,
    "lat": 45.6137,
    "lon": 7.0525,
-   "neve": 37.0
+   "neve": 33.0
   },
   {
    "nome": "Valsavarenche - Orvieille",
    "quota": 2170,
    "lat": 45.5799,
    "lon": 7.19196,
-   "neve": 66.0
+   "neve": 65.0
   },
   {
    "nome": "Valsavarenche - Pont",
    "quota": 1951,
    "lat": 45.5268,
    "lon": 7.20093,
-   "neve": 35.0
+   "neve": 34.0
   },
   {
    "nome": "Valtournenche - Breuil Cervinia",
    "quota": 1998,
    "lat": 45.9314,
    "lon": 7.62623,
-   "neve": 38.0
+   "neve": 37.0
   },
   {
    "nome": "Valtournenche - Grandes Murailles",
    "quota": 2566,
    "lat": 45.9295,
    "lon": 7.60298,
-   "neve": 102.0
+   "neve": 101.0
   },
   {
    "nome": "Valtournenche - Lago Goillet",
@@ -140,7 +140,7 @@
    "quota": 1310,
    "lat": 45.8626,
    "lon": 7.61112,
-   "neve": 7.0
+   "neve": 4.0
   }
  ]
 }
