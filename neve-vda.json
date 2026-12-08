@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-08T03:30:36Z",
+ "aggiornato": "2026-12-08T18:10:07Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -7,7 +7,7 @@
    "quota": 2080,
    "lat": 45.874,
    "lon": 7.71923,
-   "neve": 20.0
+   "neve": 21.0
   },
   {
    "nome": "Bionaz - Place Moulin",
@@ -28,7 +28,7 @@
    "quota": 2181,
    "lat": 45.6123,
    "lon": 7.55184,
-   "neve": 8.0
+   "neve": 6.0
   },
   {
    "nome": "Cogne - Lillaz",
@@ -56,49 +56,49 @@
    "quota": 2076,
    "lat": 45.817,
    "lon": 6.98204,
-   "neve": 46.0
+   "neve": 45.0
   },
   {
    "nome": "Fénis - Lavodilec",
    "quota": 2250,
    "lat": 45.6448,
    "lon": 7.48514,
-   "neve": 31.0
+   "neve": 32.0
   },
   {
    "nome": "La Thuile - La Grande Tête",
    "quota": 2430,
    "lat": 45.6837,
    "lon": 6.91591,
-   "neve": 66.0
+   "neve": 64.0
   },
   {
    "nome": "La Thuile - Villaret",
    "quota": 1488,
    "lat": 45.7095,
    "lon": 6.95609,
-   "neve": 15.0
+   "neve": 16.0
   },
   {
    "nome": "Morgex - Lavancher",
    "quota": 2842,
    "lat": 45.7952,
    "lon": 7.02014,
-   "neve": 138.0
+   "neve": 136.0
   },
   {
    "nome": "Ollomont - By",
    "quota": 2017,
    "lat": 45.8814,
    "lon": 7.30066,
-   "neve": 92.0
+   "neve": 91.0
   },
   {
    "nome": "Valgrisenche - Menthieu",
    "quota": 1859,
    "lat": 45.6137,
    "lon": 7.0525,
-   "neve": 30.0
+   "neve": 36.0
   },
   {
    "nome": "Valsavarenche - Orvieille",
@@ -119,7 +119,7 @@
    "quota": 1998,
    "lat": 45.9314,
    "lon": 7.62623,
-   "neve": 36.0
+   "neve": 35.0
   },
   {
    "nome": "Valtournenche - Grandes Murailles",
@@ -133,14 +133,14 @@
    "quota": 2541,
    "lat": 45.9313,
    "lon": 7.66271,
-   "neve": 51.0
+   "neve": 50.0
   },
   {
    "nome": "Valtournenche - Maen",
    "quota": 1310,
    "lat": 45.8626,
    "lon": 7.61112,
-   "neve": 4.0
+   "neve": 6.0
   }
  ]
 }
