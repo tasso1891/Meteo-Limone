@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-07T19:06:12Z",
+ "aggiornato": "2026-12-08T03:30:36Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -7,7 +7,7 @@
    "quota": 2080,
    "lat": 45.874,
    "lon": 7.71923,
-   "neve": 21.0
+   "neve": 20.0
   },
   {
    "nome": "Bionaz - Place Moulin",
@@ -21,7 +21,7 @@
    "quota": 2020,
    "lat": 45.8446,
    "lon": 7.62275,
-   "neve": 19.0
+   "neve": 18.0
   },
   {
    "nome": "Champorcher - Rifugio Dondena",
@@ -49,7 +49,7 @@
    "quota": 2290,
    "lat": 45.8668,
    "lon": 7.02754,
-   "neve": 86.0
+   "neve": 84.0
   },
   {
    "nome": "Courmayeur - Mont de la Saxe",
@@ -70,14 +70,14 @@
    "quota": 2430,
    "lat": 45.6837,
    "lon": 6.91591,
-   "neve": 67.0
+   "neve": 66.0
   },
   {
    "nome": "La Thuile - Villaret",
    "quota": 1488,
    "lat": 45.7095,
    "lon": 6.95609,
-   "neve": 17.0
+   "neve": 15.0
   },
   {
    "nome": "Morgex - Lavancher",
@@ -91,14 +91,14 @@
    "quota": 2017,
    "lat": 45.8814,
    "lon": 7.30066,
-   "neve": 93.0
+   "neve": 92.0
   },
   {
    "nome": "Valgrisenche - Menthieu",
    "quota": 1859,
    "lat": 45.6137,
    "lon": 7.0525,
-   "neve": 33.0
+   "neve": 30.0
   },
   {
    "nome": "Valsavarenche - Orvieille",
@@ -112,28 +112,28 @@
    "quota": 1951,
    "lat": 45.5268,
    "lon": 7.20093,
-   "neve": 34.0
+   "neve": 36.0
   },
   {
    "nome": "Valtournenche - Breuil Cervinia",
    "quota": 1998,
    "lat": 45.9314,
    "lon": 7.62623,
-   "neve": 37.0
+   "neve": 36.0
   },
   {
    "nome": "Valtournenche - Grandes Murailles",
    "quota": 2566,
    "lat": 45.9295,
    "lon": 7.60298,
-   "neve": 101.0
+   "neve": 100.0
   },
   {
    "nome": "Valtournenche - Lago Goillet",
    "quota": 2541,
    "lat": 45.9313,
    "lon": 7.66271,
-   "neve": 46.0
+   "neve": 51.0
   },
   {
    "nome": "Valtournenche - Maen",
