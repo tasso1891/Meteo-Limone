@@ -516,7 +516,7 @@ function ico(pr, sn, cc, night, lo, hi){
   return night ? '🌙' : '☀️';
 }
 const nfmt = v => v == null ? '–' : v < 0.05 ? '0' : v < 10 ? (Math.round(v*10)/10).toString().replace('.', ',') : Math.round(v).toString();
-const n1 = x => x == null ? null : (Math.round(x*10)/10).toString().replace('.', ',');  // un decimale con la virgola (globale: lo usa anche cannoniHtml)
+const n1 = x => x == null ? null : (Math.round(x*10)/10).toString().replace(".", ",");  // un decimale con la virgola (globale)
 const r0 = v => v == null ? '–' : Math.round(v);
 const card = d => ['N','NE','E','SE','S','SO','O','NO'][Math.round(d/45) % 8];
 const arrow = d => d == null ? '' : '<span class="arr" style="transform:rotate(' + Math.round((d+180)%360) + 'deg)">↑</span>';
@@ -650,7 +650,7 @@ function render(){
   $('foot').innerHTML = 'Ogni valore è la mediana pesata dei modelli disponibili, con più peso a quelli ad alta risoluzione sulle Alpi (MeteoSvizzera, AROME, ItaliaMeteo). ' +
     'Il pallino indica quanto i modelli sono d\'accordo. Tocca un giorno per vedere le ore e il confronto tra i modelli.<br>' +
     'Modelli usati ora: ' + ms.map(x => esc(x.m.n)).join(', ') + '.<br>' +
-    'Versione app: 56 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+    'Versione app: 59 · Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
 }
 
 
@@ -1424,6 +1424,75 @@ function sbCard(loading){
   } else body = '<div class="note" style="padding:0">' + (loading ? 'Leggo il termometro…' : 'Termometro non configurato o non raggiungibile.') + '</div>';
   return '<div class="card"><b style="display:flex;justify-content:space-between;margin-bottom:4px">Termometro giardino<span style="color:var(--mut);font-weight:400">SwitchBot</span></b>' + body + '</div>';
 }
+// ---------- Stazioni di "Limone Piemonte Meteo" (limonemeteo.altervista.org) ----------
+// Pagina con 4 stazioni; Pancani e Rocca le ho già da Arpa, quindi prendo solo Paese (1009 m) e San Giovanni (1160 m).
+// San Giovanni gira con Weather Display: la leggo dal file standard clientraw.txt (formato fisso, affidabile).
+// Paese gira con Meteotemplate (carica via JS): la leggo "best-effort" dall'HTML della home; se non ci riesco, la scheda non compare.
+const LM_URL = 'https://limonemeteo.altervista.org/';
+const SG_CRAW = 'https://limonemeteo.altervista.org/dati/clientraw.txt';   // San Giovanni · Weather Display
+let lm = LS.get('ml.lm', null);
+function parseClientraw(txt){
+  // clientraw.txt di Weather Display: valori separati da spazio, posizioni fisse. [0]='12345'.
+  const t = (txt || '').trim().split(/\s+/);
+  if (t.length < 8 || t[0] !== '12345') return null;
+  const num = i => { const v = parseFloat(t[i]); return isFinite(v) ? v : null; };
+  const kmh = i => { const v = num(i); return v == null ? null : Math.round(v * 1.852); };   // nodi -> km/h
+  const temp = num(4), hum = num(5);
+  if (temp == null || temp < -60 || temp > 60) return null;   // dato non valido
+  return {temp, hum: (hum != null && hum >= 0 && hum <= 100) ? hum : null,
+    baro: num(6), wind: kmh(1), gust: kmh(2), wdir: num(3), rain: num(7)};
+}
+async function loadLimoneMeteo(){
+  const [home, craw] = await Promise.all([
+    getHtml(LM_URL).catch(() => null),
+    viaProxies(SG_CRAW, 20).catch(() => null)
+  ]);
+  // Paese (Meteotemplate) dalla home, best-effort
+  let paese = null, hum = null, rain = null;
+  if (home){
+    const t = toText(home);
+    const mt = t.match(/Paese[^°]{0,90}?(-?\d+[.,]\d+)\s*°/i);
+    if (mt) paese = parseFloat(mt[1].replace(',', '.'));
+    const um = t.match(/Paese[^%]{0,130}?UMIDIT[AÀ]\s*(\d+)\s*%/i); if (um) hum = +um[1];
+    const pg = t.match(/Paese[^m]{0,170}?PIOGGIA\s*(-?\d+[.,]\d+)\s*mm/i); if (pg) rain = parseFloat(pg[1].replace(',', '.'));
+  }
+  // San Giovanni (Weather Display) da clientraw.txt, affidabile
+  const sg = parseClientraw(craw);
+  if (paese == null && !sg) return null;   // niente di leggibile: lascio perdere
+  const o = {ts: Date.now(), paese, hum, rain, sg};
+  lm = o; LS.set('ml.lm', lm);
+  return o;
+}
+function limoneMeteoCard(loading){
+  if (!lm || (lm.paese == null && !lm.sg)) return '';   // nessun dato: scheda assente
+  const t = new Date(lm.ts);
+  const letto = '<div class="note" style="padding:6px 0 0">Letto alle ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + (loading ? ' · aggiorno…' : '') + '</div>';
+  const head = (nome, q) => '<b style="display:flex;justify-content:space-between;margin-bottom:4px">' + nome + '<span style="color:var(--mut);font-weight:400">' + q + ' m</span></b>';
+  let out = '<h2>Stazioni Limone Piemonte Meteo</h2>';
+  // Paese
+  if (lm.paese != null){
+    out += '<div class="card">' + head('Paese', 1009) +
+      kv('Temperatura', n1(lm.paese) + '°') +
+      kv('Umidità', lm.hum != null ? lm.hum + '%' : null) +
+      kv('Bulbo umido', lm.hum != null ? n1(wetBulb(lm.paese, lm.hum)) + '°' : null) +
+      (lm.hum != null && cannoniVisibili() ? resaHtml(wetBulb(lm.paese, lm.hum)) : '') +
+      kv('Pioggia', lm.rain != null ? nfmt(lm.rain) + ' mm' : null) + letto + '</div>';
+  }
+  // San Giovanni
+  if (lm.sg){
+    const s = lm.sg;
+    out += '<div class="card">' + head('San Giovanni', 1160) +
+      kv('Temperatura', n1(s.temp) + '°') +
+      kv('Umidità', s.hum != null ? s.hum + '%' : null) +
+      kv('Bulbo umido', s.hum != null ? n1(wetBulb(s.temp, s.hum)) + '°' : null) +
+      (s.hum != null && cannoniVisibili() ? resaHtml(wetBulb(s.temp, s.hum)) : '') +
+      kv('Vento', s.wind != null ? s.wind + ' km/h' + (s.wdir != null ? ' da ' + card(s.wdir) : '') : null) +
+      kv('Raffica', s.gust != null ? s.gust + ' km/h' : null) +
+      kv('Pioggia oggi', s.rain != null ? nfmt(s.rain) + ' mm' : null) +
+      kv('Pressione', s.baro != null ? Math.round(s.baro) + ' hPa' : null) + letto + '</div>';
+  }
+  return out + '<div class="note" style="padding:0 16px 0">Fonte: <a href="' + LM_URL + '" target="_blank" rel="noopener">limonemeteo.altervista.org</a></div>';
+}
 function cannoniVisibili(){
   // mostro la resa cannoni solo quando c'è poca neve al suolo (<80 cm) alla quota sciabile: se nevica abbastanza non serve.
   const vals = [];
@@ -1448,16 +1517,19 @@ function renderLive(loadingRB){
   if ($('liveRB')){
     $('liveRB').innerHTML = rbHtml; $('liveArpa').innerHTML = arpaCard(loadingRB); $('liveSimo').innerHTML = simoCard(loadingRB);
     if ($('liveSB')) $('liveSB').innerHTML = sbCard(loadingRB);
+    if ($('liveLM')) $('liveLM').innerHTML = limoneMeteoCard(loadingRB);
     updateCams();
     return;
   }
   L.innerHTML =
     '<h2>Riserva Bianca</h2><div class="card" id="liveRB">' + rbHtml + '</div>' +
     '<h2>Stazioni Arpa Piemonte</h2><div id="liveArpa">' + arpaCard(loadingRB) + '</div>' +
+    '<div id="liveLM">' + limoneMeteoCard(loadingRB) + '</div>' +
     '<h2>Centralina SimoMarco</h2><div id="liveSimo">' + simoCard(loadingRB) + '</div>' +
     '<h2>Termometro giardino</h2><div id="liveSB">' + sbCard(loadingRB) + '</div>' +
     radarHtml() +
     '<h2>Link utili</h2><div class="card links">' +
+      '<a href="' + LM_URL + '" target="_blank" rel="noopener">🌡️ Limone Piemonte Meteo (4 stazioni)</a>' +
       '<a href="https://riservabianca.it/info" target="_blank" rel="noopener">❄️ Bollettino neve – Riserva Bianca</a>' +
       '<a href="https://www.arpa.piemonte.it/rischi_naturali/boll/bollettino_meteotestuale.pdf" target="_blank" rel="noopener">📄 Bollettino meteo Arpa Piemonte</a>' +
       '<a href="https://bollettini.aineva.it/bulletin/latest?region=IT-21" target="_blank" rel="noopener">⚠️ Bollettino valanghe (AINEVA)</a>' +
@@ -1491,10 +1563,11 @@ async function showLive(){
   const first = !$('liveRB');
   renderLive(true);
   if (first) initRadar();
-  const [r, a, sm] = await Promise.all([loadRB(), loadArpa(), loadSimo(), loadSwitchbot()]);
+  const [r, a, sm, , lmr] = await Promise.all([loadRB(), loadArpa(), loadSimo(), loadSwitchbot(), loadLimoneMeteo()]);
   if (sm){ simo = sm; LS.set('ml.simo', simo); }
   if (r){ rb = r; LS.set('ml.rb', rb); }
   if (a){ arpa = a; LS.set('ml.arpa', arpa); }
+  if (lmr){ lm = lmr; LS.set('ml.lm', lm); }
   if (liveOn) renderLive(false);
 }
 $('tabs').addEventListener('click', e => {
