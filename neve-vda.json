@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-14T05:02:14Z",
+ "aggiornato": "2026-12-15T01:25:58Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -14,42 +14,35 @@
    "quota": 1979,
    "lat": 45.8997,
    "lon": 7.49137,
-   "neve": 25.0
+   "neve": 26.0
   },
   {
    "nome": "Chamois - Lac de Lou",
    "quota": 2020,
    "lat": 45.8446,
    "lon": 7.62275,
-   "neve": 17.0
+   "neve": 13.0
   },
   {
    "nome": "Champorcher - Rifugio Dondena",
    "quota": 2181,
    "lat": 45.6123,
    "lon": 7.55184,
-   "neve": 5.0
+   "neve": 4.0
   },
   {
    "nome": "Cogne - Lillaz",
    "quota": 1613,
    "lat": 45.5951,
    "lon": 7.39184,
-   "neve": 40.0
-  },
-  {
-   "nome": "Courmayeur - Dolonne",
-   "quota": 1200,
-   "lat": 45.7945,
-   "lon": 6.96642,
-   "neve": 3.0
+   "neve": 39.0
   },
   {
    "nome": "Courmayeur - Ferrachet",
    "quota": 2290,
    "lat": 45.8668,
    "lon": 7.02754,
-   "neve": 87.0
+   "neve": 84.0
   },
   {
    "nome": "Courmayeur - Mont de la Saxe",
@@ -63,14 +56,14 @@
    "quota": 2250,
    "lat": 45.6448,
    "lon": 7.48514,
-   "neve": 33.0
+   "neve": 32.0
   },
   {
    "nome": "La Thuile - La Grande Tête",
    "quota": 2430,
    "lat": 45.6837,
    "lon": 6.91591,
-   "neve": 60.0
+   "neve": 55.0
   },
   {
    "nome": "La Thuile - Villaret",
@@ -84,21 +77,21 @@
    "quota": 2842,
    "lat": 45.7952,
    "lon": 7.02014,
-   "neve": 143.0
+   "neve": 141.0
   },
   {
    "nome": "Ollomont - By",
    "quota": 2017,
    "lat": 45.8814,
    "lon": 7.30066,
-   "neve": 89.0
+   "neve": 84.0
   },
   {
    "nome": "Valgrisenche - Menthieu",
    "quota": 1859,
    "lat": 45.6137,
    "lon": 7.0525,
-   "neve": 40.0
+   "neve": 33.0
   },
   {
    "nome": "Valsavarenche - Orvieille",
@@ -119,14 +112,14 @@
    "quota": 1998,
    "lat": 45.9314,
    "lon": 7.62623,
-   "neve": 35.0
+   "neve": 34.0
   },
   {
    "nome": "Valtournenche - Grandes Murailles",
    "quota": 2566,
    "lat": 45.9295,
    "lon": 7.60298,
-   "neve": 127.0
+   "neve": 126.0
   },
   {
    "nome": "Valtournenche - Lago Goillet",
@@ -134,13 +127,6 @@
    "lat": 45.9313,
    "lon": 7.66271,
    "neve": 32.0
-  },
-  {
-   "nome": "Valtournenche - Maen",
-   "quota": 1310,
-   "lat": 45.8626,
-   "lon": 7.61112,
-   "neve": 0.0
   }
  ]
 }
