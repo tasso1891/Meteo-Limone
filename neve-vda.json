@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-16T17:05:01Z",
+ "aggiornato": "2026-12-16T22:11:23Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -28,35 +28,35 @@
    "quota": 2181,
    "lat": 45.6123,
    "lon": 7.55184,
-   "neve": 6.0
+   "neve": 5.0
   },
   {
    "nome": "Cogne - Lillaz",
    "quota": 1613,
    "lat": 45.5951,
    "lon": 7.39184,
-   "neve": 38.0
+   "neve": 39.0
   },
   {
    "nome": "Courmayeur - Ferrachet",
    "quota": 2290,
    "lat": 45.8668,
    "lon": 7.02754,
-   "neve": 80.0
+   "neve": 79.0
   },
   {
    "nome": "Courmayeur - Mont de la Saxe",
    "quota": 2076,
    "lat": 45.817,
    "lon": 6.98204,
-   "neve": 56.0
+   "neve": 57.0
   },
   {
    "nome": "Fénis - Lavodilec",
    "quota": 2250,
    "lat": 45.6448,
    "lon": 7.48514,
-   "neve": 33.0
+   "neve": 34.0
   },
   {
    "nome": "La Thuile - La Grande Tête",
@@ -70,14 +70,14 @@
    "quota": 1488,
    "lat": 45.7095,
    "lon": 6.95609,
-   "neve": 14.0
+   "neve": 15.0
   },
   {
    "nome": "Morgex - Lavancher",
    "quota": 2842,
    "lat": 45.7952,
    "lon": 7.02014,
-   "neve": 135.0
+   "neve": 136.0
   },
   {
    "nome": "Ollomont - By",
@@ -91,14 +91,14 @@
    "quota": 1859,
    "lat": 45.6137,
    "lon": 7.0525,
-   "neve": 28.0
+   "neve": 25.0
   },
   {
    "nome": "Valsavarenche - Orvieille",
    "quota": 2170,
    "lat": 45.5799,
    "lon": 7.19196,
-   "neve": 40.0
+   "neve": 41.0
   },
   {
    "nome": "Valsavarenche - Pont",
@@ -112,7 +112,7 @@
    "quota": 1998,
    "lat": 45.9314,
    "lon": 7.62623,
-   "neve": 34.0
+   "neve": 33.0
   },
   {
    "nome": "Valtournenche - Grandes Murailles",
@@ -126,7 +126,7 @@
    "quota": 2541,
    "lat": 45.9313,
    "lon": 7.66271,
-   "neve": 31.0
+   "neve": 34.0
   }
  ]
 }
