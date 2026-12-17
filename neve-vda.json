@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-17T12:53:35Z",
+ "aggiornato": "2026-12-17T18:59:37Z",
  "fonte": "Centro Funzionale Valle d'Aosta - bollettini nivometrici",
  "stazioni": [
   {
@@ -14,7 +14,7 @@
    "quota": 1979,
    "lat": 45.8997,
    "lon": 7.49137,
-   "neve": 24.0
+   "neve": 25.0
   },
   {
    "nome": "Chamois - Lac de Lou",
@@ -35,21 +35,21 @@
    "quota": 1613,
    "lat": 45.5951,
    "lon": 7.39184,
-   "neve": 38.0
+   "neve": 39.0
   },
   {
    "nome": "Courmayeur - Ferrachet",
    "quota": 2290,
    "lat": 45.8668,
    "lon": 7.02754,
-   "neve": 78.0
+   "neve": 77.0
   },
   {
    "nome": "Courmayeur - Mont de la Saxe",
    "quota": 2076,
    "lat": 45.817,
    "lon": 6.98204,
-   "neve": 56.0
+   "neve": 55.0
   },
   {
    "nome": "Fénis - Lavodilec",
@@ -77,7 +77,7 @@
    "quota": 2842,
    "lat": 45.7952,
    "lon": 7.02014,
-   "neve": 135.0
+   "neve": 136.0
   },
   {
    "nome": "Ollomont - By",
@@ -91,7 +91,7 @@
    "quota": 1859,
    "lat": 45.6137,
    "lon": 7.0525,
-   "neve": 25.0
+   "neve": 27.0
   },
   {
    "nome": "Valsavarenche - Orvieille",
@@ -105,7 +105,7 @@
    "quota": 1951,
    "lat": 45.5268,
    "lon": 7.20093,
-   "neve": 33.0
+   "neve": 34.0
   },
   {
    "nome": "Valtournenche - Breuil Cervinia",
@@ -126,7 +126,7 @@
    "quota": 2541,
    "lat": 45.9313,
    "lon": 7.66271,
-   "neve": 29.0
+   "neve": 49.0
   }
  ]
 }
